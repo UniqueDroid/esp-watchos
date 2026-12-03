@@ -1,5 +1,11 @@
 ![ESPWatchOS logo](esp_watchos_LOGO_klein.png)
 
+> **Archived (2026-12-03): development continues in [KaliberOS](https://github.com/UniqueDroid/KaliberOS).**
+> KaliberOS runs on the same board (Waveshare ESP32-C6-Touch-AMOLED-2.06) with an LVGL interface in the
+> openWatchOS look, JS apps and the system services this project had. Where each part of ESPWatchOS went
+> (alarm, timer, weather, RTC, WiFi manager, settings web server, network tools) is listed in KaliberOS's
+> `docs/concept/unification.md`, section 7. This repository stays readable as a reference.
+
 # ESPWatchOS
 
 A custom smartwatch OS for the [Waveshare ESP32-C6-Touch-AMOLED-2.06](https://www.waveshare.com/wiki/ESP32-C6-Touch-AMOLED-2.06) (ESP32-C6, 2.06" 410x502 AMOLED touch display, QSPI, dual digital mics). Built on [ESP-Brookesia](https://github.com/espressif/esp-brookesia) for the phone-style launcher/app-lifecycle framework and [LVGL](https://lvgl.io/) for the UI.
