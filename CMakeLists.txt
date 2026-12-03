@@ -20,3 +20,7 @@ add_compile_options(
 )
 
 project(esp-watchos)
+
+cmake_policy(SET CMP0079 NEW)
+idf_component_get_property(pcf85063a_lib waveshare__pcf85063a COMPONENT_LIB)
+target_link_libraries(${pcf85063a_lib} PUBLIC idf::esp_driver_i2c)

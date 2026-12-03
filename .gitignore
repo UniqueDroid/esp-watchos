@@ -13,3 +13,6 @@ FirmWare/*.bin
 
 .vscode/
 .claude/settings.local.json
+
+.pio/
+sdkconfig.watch

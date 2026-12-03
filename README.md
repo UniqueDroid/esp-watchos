@@ -52,6 +52,19 @@ idf.py build
 idf.py -p <PORT> flash monitor
 ```
 
+The root `CMakeLists.txt` links `esp_driver_i2c` into the `waveshare/pcf85063a` component. That component only requires `driver`, which no longer provides `driver/i2c_master.h` in ESP-IDF 6.0 and 6.1, so without this the build fails in `pcf85063a.c`.
+
+### PlatformIO
+
+`platformio.ini` builds the same project with PlatformIO's ESP-IDF framework:
+
+```sh
+pio run
+pio run -t upload
+```
+
+`pio_whole_archive.py` re-adds the `--whole-archive` link flags that PlatformIO's ESP-IDF builder drops for components registered with `WHOLE_ARCHIVE`. Without it the apps in `components/apps/` are discarded at link time and only the watchface appears.
+
 ## License
 
 Apache 2.0, see `LICENSE`. Built on Espressif's ESP-Brookesia and LVGL, and Waveshare's board support package.
